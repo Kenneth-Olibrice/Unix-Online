@@ -12,4 +12,4 @@ _*
 TAGS
 
 # Build files
-build/
+build/*
