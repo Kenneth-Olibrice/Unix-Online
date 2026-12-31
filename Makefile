@@ -92,7 +92,6 @@ endif
 
 LDFLAGS = -z max-page-size=4096
 
-
 $B/kernel: $(OBJS) $K/kernel.ld
 	$(LD) $(LDFLAGS) -T $K/kernel.ld -o $B/kernel $(OBJS) 
 	$(OBJDUMP) -S $B/kernel > $B/kernel.asm
@@ -103,9 +102,6 @@ $B/%.o: $K/%.S
 
 $B/%.o: $K/%.c
 	$(CC) $(CFLAGS) -c -o $@ $<
-	
-# tags: $(OBJS)
-# 	etags build/*.S kernel/*.c
 
 ULIB = $U/ulib.o $U/usys.o $U/printf.o $U/umalloc.o
 
