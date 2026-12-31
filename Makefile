@@ -92,8 +92,6 @@ endif
 
 LDFLAGS = -z max-page-size=4096
 
-# $(OBJS): $B/%.o: $K/%
-# 	$(CC) $(CFLAGS) -c -o $B/$@.o
 
 $B/kernel: $(OBJS) $K/kernel.ld
 	$(LD) $(LDFLAGS) -T $K/kernel.ld -o $B/kernel $(OBJS) 
